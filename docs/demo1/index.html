@@ -3,6 +3,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Волновое сопротивление · LC-линия и струна</title>
+<script>
+// Set the theme before the first paint, even if file storage is unavailable.
+const themeKey='demo1.theme';
+const systemTheme=matchMedia('(prefers-color-scheme: dark)');
+let savedTheme;
+try{savedTheme=localStorage.getItem(themeKey)}catch{}
+document.documentElement.dataset.theme=savedTheme==='dark'||savedTheme==='light'?savedTheme:(systemTheme.matches?'dark':'light');
+</script>
 <style>
 *{box-sizing:border-box}
 :root{--ink:#172e47;--muted:#51667c;--line:#d8e2eb;--teal:#00766f;--violet:#6846ac;--orange:#ad440f;--paper:#fff;--pale:#f5f8fc;--gap:14px}
@@ -191,11 +199,11 @@ sub,sup{line-height:0}
 .balance{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0 0 10px;text-align:center;line-height:1.35;font-size:13px;font-variant-numeric:tabular-nums}
 .balance>span+span{border-left:1px solid var(--line)}
 .balance b{display:block;color:inherit;font-size:14px}
-#balance span:first-child{color:#205bc2}
+#balance span:first-child{color:var(--blue)}
 #balance span:nth-child(2){color:var(--teal)}
-#balance span:last-child{color:#b32260}
-#balance span:last-child b{color:#b32260}
-#balance span:first-child b{color:#205bc2}
+#balance span:last-child{color:var(--pink)}
+#balance span:last-child b{color:var(--pink)}
+#balance span:first-child b{color:var(--blue)}
 @media(max-width:1050px){
   .lab article .plot-head{display:grid;grid-template-columns:1fr auto}
   .plot-head small{grid-row:2;grid-column:1/-1}
@@ -278,6 +286,59 @@ sub,sup{line-height:0}
   #beadState{grid-template-columns:1fr}
 }
 .readings .value{padding-inline:3px}
+/* One palette for mathematical text, controls and the canvas plots. */
+:root{color-scheme:light;--trace:#213f59;--grid:#d4dfe8;--minor:#edf1f5;--probe-text:#fff;--current:#ba4b14;--blue:#205bc2;--pink:#b32260}
+.mastActions{display:flex;gap:18px;align-items:center;flex:none}
+#theme{position:relative;display:flex;gap:0;align-items:center;justify-content:space-between;width:76px;height:38px;border-radius:22px;background:#dfe9f1;color:#465e78;border:1px solid #c8d6e3;padding:3px}
+#theme::before{content:"";position:absolute;inset:3px auto auto 3px;width:33px;height:30px;background:#fff;border-radius:20px;box-shadow:0 1px 3px #142c4626}
+#theme svg{width:33px;height:19px;position:relative;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+#theme .sun{color:#a75307}
+#theme:hover{border-color:var(--teal)}
+@media(prefers-reduced-motion:no-preference){#theme::before{transition:transform .18s ease}}
+@media(max-width:800px){.mastActions{gap:10px}}
+@media(max-width:680px){
+  .mast{display:block;padding:12px 0 9px}
+  .mastActions{margin:8px 0 0 41px;justify-content:space-between;gap:4px}
+  .mastActions a{margin:0;font-size:13px}
+}
+@media(max-width:365px){.mastActions{margin-left:0}}
+:root[data-theme=dark]{
+  color-scheme:dark;--ink:#edf4ff;--muted:#bdcce0;--paper:#142133;--pale:#1c2d42;--line:#304459;
+  --teal:#5be3cf;--violet:#c3aaff;--orange:#ffab73;--current:#ffab73;--trace:#deebfc;
+  --grid:#435970;--minor:#293c51;--probe-text:#08292c;--blue:#87bcff;--pink:#ff8db8;
+}
+[data-theme=dark] body{background:#0b1421}
+[data-theme=dark] :is(.panel,article,.controls){background:var(--paper);box-shadow:0 3px 12px #02091126}
+[data-theme=dark] .controls{box-shadow:0 5px 16px #02091159}
+[data-theme=dark] .mark{background:#1d4655}
+[data-theme=dark] #theme{background:#0b1421;color:#c5d5fc;border-color:#43566e}
+[data-theme=dark] #theme .sun{color:#94a9c2}
+[data-theme=dark] #theme::before{transform:translateX(35px);background:#394e76;box-shadow:0 1px 4px #0005}
+[data-theme=dark] #theme .moon{color:#fff3ce}
+[data-theme=dark] :is(button,select){background:var(--pale);border-color:#415971}
+[data-theme=dark] :is(button:enabled,select):hover{background:#253d57;border-color:#7793b1}
+[data-theme=dark] #theme:hover{border-color:var(--teal)}
+[data-theme=dark] :focus-visible{outline-color:#99ccff}
+[data-theme=dark] #settingsToggle{background:transparent;color:var(--muted)}
+[data-theme=dark] #play{background:#a7d6ff;color:#10273a;border-color:transparent}
+[data-theme=dark] #play:hover{background:#c9e6ff}
+[data-theme=dark] #time,[data-theme=dark] #vectors{accent-color:#91caff}
+[data-theme=dark] #preview:hover{background:#153942}
+[data-theme=dark] .run{background:#101d2d;border-color:var(--line)}
+[data-theme=dark] .computing #state{color:#ffd096}
+[data-theme=dark] .sceneBar .places,[data-theme=dark] .lineBar{background:#0e1929;color:var(--muted)}
+[data-theme=dark] .places button{background:transparent;color:var(--muted)}
+[data-theme=dark] .places button[aria-pressed=true]{color:#fff;background:#664da8}
+[data-theme=dark] .sceneBar label,[data-theme=dark] .lab article .environment{color:var(--muted)}
+[data-theme=dark] .sceneBar input{accent-color:var(--violet)}
+[data-theme=dark] .readings{background:#14343e}
+[data-theme=dark] .lab article+article .readings{background:#2b2949}
+[data-theme=dark] .lab article>p{border-color:var(--line)}
+[data-theme=dark] .eq{background:#0d1929;color:#f2f7ff;border-color:#30465f}
+[data-theme=dark] :is(#instant,#beadState,#checks){background:#10343c;color:#b9faec}
+[data-theme=dark] :is(#instant,#beadState) .moment{border-color:#27535b}
+[data-theme=dark] :is(p,small) .katex{color:#e4edfb}
+[data-theme=dark] .katex svg{fill:currentColor}
 </style>
 <body class="computing">
 <main>
@@ -285,7 +346,13 @@ sub,sup{line-height:0}
 <div class="title">
 <svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 22h4c4 0 4-13 8-13s4 22 8 22 4-13 8-13h2" stroke="#88ede2" stroke-width="2.7" fill="none" stroke-linecap="round"/></svg>
 <h1>Волновое сопротивление линии и струны</h1></div>
-<a href="#math">Формулы и проверка ↓</a></header>
+<div class="mastActions">
+<a href="#math">Формулы и проверка ↓</a>
+<button id="theme" type="button" role="switch" aria-label="Тёмная тема" aria-checked="false">
+<svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.3"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.6 4.6l1.8 1.8m11.2 11.2 1.8 1.8m0-14.8-1.8 1.8M6.4 17.6l-1.8 1.8"/></svg>
+<svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 14.3A9.2 9.2 0 0 1 9.7 3.2a9.2 9.2 0 1 0 11.1 11.1Z"/><path d="M17 3v4m-2-2h4"/></svg>
+</button>
+</div></header>
 <section class="panel setup" aria-label="Параметры опыта">
 <div class="fields">
 <div class="generator">
@@ -1034,7 +1101,29 @@ function updateProbe(){
     ' При наложении волн отношение полных величин может отличаться от волнового сопротивления.';
 }
 const margin=(id,w)=>id==='line'?40:stringLayout(w).left;
-const teal='#00766f',rust='#ba4b14',purple='#6846ac',ink='#213f59',grid='#d4dfe8';
+const purple='#6846ac';
+let night,teal,rust,ink,grid,minorGrid,probeText,forceColors;
+function applyTheme(theme){
+  const root=document.documentElement;
+  root.dataset.theme=theme;
+  night=theme==='dark';
+  const style=getComputedStyle(root);
+  const getColor=key=>style.getPropertyValue('--'+key).trim();
+  [teal,rust,ink,grid,minorGrid,probeText]=['teal','current','trace','grid','minor','probe-text'].map(getColor);
+  forceColors=[getColor('blue'),teal,getColor('pink')];
+  $('theme').setAttribute('aria-checked',String(night));
+  $('theme').title=night?'Включить светлую тему':'Включить тёмную тему';
+  if(!busy)render();
+}
+$('theme').onclick=()=>{
+  savedTheme=night?'light':'dark';
+  try{localStorage.setItem(themeKey,savedTheme)}catch{}
+  applyTheme(savedTheme);
+};
+systemTheme.addEventListener('change',e=>{
+  if(!savedTheme)applyTheme(e.matches?'dark':'light');
+});
+applyTheme(document.documentElement.dataset.theme);
 function surface(id,height){
   const el=$(id),w=el.clientWidth,d=devicePixelRatio;
 
@@ -1094,7 +1183,7 @@ function drawLine(){
   dot(14,rail,teal,3);dot(w-14,rail,teal,3);
   for(let j=0;j<=N;j+=5)dot(a+j*dx,rail,ink,1.5);
   dot(mid,rail,teal,11);
-  label('A',mid,rail+4,'white','center',13);
+  label('A',mid,rail+4,probeText,'center',13);
   g.save();
   g.translate(0,24);
   guide(mid,rail+11-24,top);
@@ -1261,14 +1350,14 @@ function forceDisplay(){
 }
 function drawForces(g,x,y,projection=1){
   const k=coil(),forces=beadForces(current,k);
-  const colors=['#205bc2','#00766f','#b32260'];
+  const colors=forceColors;
   const offsets=[-10,10,0];
   const pxPerNewton=43*projection/Math.max(1.05,forceExtent);
   const forceIds=['fromLeft','fromRight','resultant'],voltIds=['beforeL','afterL','acrossL'];
   g.save();
   g.lineCap='round';
   g.lineJoin='round';
-  g.strokeStyle='#30435a';
+  g.strokeStyle=night?'#d9edfb':'#30435a';
   g.lineWidth=1;
   g.beginPath();g.moveTo(x-10,y);g.lineTo(x+10,y);g.stroke();
   for(let j=0;j<3;j++){
@@ -1283,7 +1372,7 @@ function drawForces(g,x,y,projection=1){
     arrow.moveTo(tail,start);arrow.lineTo(tail,tip);
     arrow.moveTo(tail-head*.62,tip+sign*head);
     arrow.lineTo(tail,tip);arrow.lineTo(tail+head*.62,tip+sign*head);
-    g.strokeStyle='#ffffffea';g.lineWidth=5;g.stroke(arrow);
+    g.strokeStyle=night?'#0c1629ee':'#ffffffea';g.lineWidth=5;g.stroke(arrow);
     g.strokeStyle=colors[j];g.lineWidth=2.7;g.stroke(arrow);
   }
   g.beginPath();g.arc(x,y,4.2,0,Math.PI*2);
@@ -1353,7 +1442,7 @@ function cloudDeck(w){
   return clouds;
 }
 function paintBackdrop(w,c,s,d){
-  const key=[w,place,c,d].join('/');
+  const key=[w,place,c,d,night].join('/');
   if(backdropKey===key)return;
   backdropKey=key;
   scenery.width=Math.ceil(w*d);scenery.height=Math.ceil(260*d);
@@ -1379,10 +1468,10 @@ function paintBackdrop(w,c,s,d){
   }
   if(place==='table'){
     // Wood surround, aluminium edge and a low-friction glass worktop.
-    fill(0,0,w,260,grad(0,0,0,260,'#d7ab7b','#f2d5a5','#c18856'));
+    fill(0,0,w,260,night?grad(0,0,0,260,'#392b2c','#694837','#412f2c'):grad(0,0,0,260,'#d7ab7b','#f2d5a5','#c18856'));
     for(let i=0;i<560;i++){
       const x=rand()*w,y=rand()*260;
-      g.strokeStyle=i%2?'#77360915':'#ffe6b332';g.lineWidth=.2+rand();
+      g.strokeStyle=night?(i%2?'#100e131e':'#c8906020'):(i%2?'#77360915':'#ffe6b332');g.lineWidth=.2+rand();
       g.beginPath();g.moveTo(x-180,y);g.quadraticCurveTo(x,y-6*rand(),x+180,y+rand()*2);g.stroke();
     }
     const a=128-99*c+4*s,b=128+99*c+4*s,h=b-a;
@@ -1391,14 +1480,15 @@ function paintBackdrop(w,c,s,d){
     g.shadowColor='transparent';
     fill(5,a-4,w-10,h+7+10*s,grad(0,b,0,b+10*s+3,'#f8fbff','#9baab8','#657c8a'),7);
     fill(5,a-4,w-10,h+8,'#8199a4',7);
-    fill(6,a-3,w-12,h+6,'#ebf3f5',6);
-    fill(8,a-1,w-16,h+2,grad(0,a,w,b,'#d4e5e9','#eef7f7','#d6e5ec'),5);
-    for(let x=w/2%20+10;x<w-10;x+=20)fill(x,a,1,h,'#527c9319');
-    for(let i=-5;i<=5;i++)fill(9,128+(i*18)*c+4*s,w-18,.8,'#527c9326');
+    fill(6,a-3,w-12,h+6,night?'#53697a':'#ebf3f5',6);
+    fill(8,a-1,w-16,h+2,night?grad(0,a,w,b,'#1b3341','#274656','#172d3d'):grad(0,a,w,b,'#d4e5e9','#eef7f7','#d6e5ec'),5);
+    for(let x=w/2%20+10;x<w-10;x+=20)fill(x,a,1,h,night?'#b4d7f01d':'#527c9319');
+    for(let i=-5;i<=5;i++)fill(9,128+(i*18)*c+4*s,w-18,.8,night?'#b4d7f01d':'#527c9326');
     for(const x of [15,w-15])for(const y of [a+6,b-6])screw(x,y);
     // Graduations along the near edge.
-    for(let j=0;j<=60;j++)fill(24+(w-48)*j/60,b-(j%5?3:6)*c,1,(j%5?3:6)*c,'#4e728b80');
-    fill(0,0,w,27,'#fff6e3d9');fill(0,230,w,30,'#fff6e3df');
+    for(let j=0;j<=60;j++)fill(24+(w-48)*j/60,b-(j%5?3:6)*c,1,(j%5?3:6)*c,night?'#b4d7f080':'#4e728b80');
+    const trim=night?'#181e2ceb':'#fff6e3df';
+    fill(0,0,w,27,trim);fill(0,230,w,30,trim);
   }else{
     fill(0,0,w,260,grad(0,0,w,260,'#060d23','#111c3b','#080c24'));
     // Seeded pinpoints and faint interstellar dust. No apparent acceleration.
@@ -1545,7 +1635,7 @@ function createApparatus(){
     camera.left=-w/2;camera.right=w/2;
     camera.position.set(w/2,-700*s,700*c);
     camera.lookAt(w/2,0,0);camera.updateProjectionMatrix();
-    const dark=place!=='table';
+    const dark=night||place!=='table';
     beads.material.color.set(dark?0xc1acff:0x6940b9);
     used=0;
     const br=Math.min(4.5,dx*.425);
@@ -1621,13 +1711,13 @@ function drawString(m){
   const vHand=emfAt(current*H),vEnd=beadSpeed(current,N+1);
   const points=ys.map((y,j)=>[left+j*dx,Y(y)]);
   const endY=Y(ys[N]),barrel=(left+handX)/2,radius=Math.min(10,(left-handX)*.255);
-  const dark=place!=='table',fg=dark?'#eff7ff':ink,accent=dark?'#e1d3ff':'#563590';
+  const dark=night||place!=='table',fg=dark?'#eff7ff':ink,accent=dark?'#e1d3ff':'#563590';
   paintBackdrop(w,c,s,Math.max(1.5,devicePixelRatio));
   g.drawImage(scenery,0,0,w,260);
   g.setLineDash([4,4]);
   line(left,Y(128-base),right,Y(128-base),dark?'#9ab4e193':'#627f9480',1.25);
   g.setLineDash([]);
-  if(!dark){
+  if(place==='table'){
     g.save();
     g.shadowColor='#26394855';g.shadowBlur=5;g.shadowOffsetY=3;
     const shift=4+6*s;
@@ -1681,14 +1771,14 @@ function drawString(m){
     }
   }
   g.save();
-  if(!dark){g.shadowColor='#26394852';g.shadowBlur=6;g.shadowOffsetY=6+s*7;g.shadowOffsetX=3}
+  if(place==='table'){g.shadowColor='#26394852';g.shadowBlur=6;g.shadowOffsetY=6+s*7;g.shadowOffsetX=3}
   hand(g,handX,yHand);
   g.restore();
   const selected=node===SOURCE?handX:node===LOAD?right:left+Math.max(0,node-.5)*dx;
   const selectedY=node===SOURCE?yHand:node===LOAD?endY:node===0?Y(ys[0]):Y((ys[node-1]+ys[node])/2);
   g.setLineDash([3,3]);line(selected,47,selected,selectedY,dark?'#ebe4ff':'#463d75',1.2);g.setLineDash([]);
   dot(selected,40,'#ffffff',9.5);dot(selected,40,purple,8);label('A',selected,44,'white','center',11);
-  dot(selected,selectedY,'#00a894',2.5);
+  dot(selected,selectedY,night?'#4bffda':'#00a894',2.5);
   function speedArrow(x,y,v){
     if(Math.abs(v)<.04)return;
     const dir=Math.sign(v),tip=y-dir*c*Math.min(36,7+14*Math.abs(v));
@@ -1736,7 +1826,7 @@ function chart(id,first){
     for(const sign of [-1,1]){
       const y=base-sign*height;
       label(sign*unit,39,y+4,ink,'right',11);
-      line(46,y,w-16,y,'#edf1f5',1);
+      line(46,y,w-16,y,minorGrid,1);
     }
     const coords=[];
     for(let n=0;n<=steps;n+=Math.max(1,Math.floor(.4/stepNs)))coords.push([X(n),Y(n)]);

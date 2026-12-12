@@ -2,7 +2,7 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Волновое сопротивление · LC-линия и струна</title>
+<title>LC-линия и струна · Две модели волнового сопротивления</title>
 <script>
 // Set the theme before the first paint, even if file storage is unavailable.
 const themeKey='demo1.theme';
@@ -305,6 +305,7 @@ a,summary,#hint,#nodeName,#settingsToggle,#state{color:var(--accent)}
 .mast{padding:24px 0;border-bottom:1px solid var(--ink)}
 h1{font:500 clamp(28px,3.2vw,48px)/1.07 Georgia,"Times New Roman",serif;letter-spacing:-.04em}
 h1 em{color:var(--accent);white-space:nowrap}
+.title p{margin-top:4px;font-size:clamp(14px,1.15vw,17px);line-height:1.35}
 .mark{background:none;color:var(--accent);width:clamp(44px,5vw,74px);height:auto}
 .mastActions{display:flex;align-items:center;gap:14px;flex:none}
 .mast a{color:var(--muted);font-size:13px}
@@ -398,7 +399,7 @@ button:enabled:active,#preview:active{transform:translateY(1px);filter:brightnes
  .title{display:block}
  .mark{display:none}
  h1{font-size:clamp(24px,6.9vw,34px);text-wrap:initial}
- h1 em{display:block}
+ .title p{margin-bottom:6px}
  .mastActions{margin-top:0}
  .run{padding-bottom:8px}
  .run small,#counts{font-size:11px}
@@ -416,7 +417,8 @@ button:enabled:active,#preview:active{transform:translateY(1px);filter:brightnes
 <path id="waveMark" d="M1 22C15 22 17 2 28 2S45 40 56 40 67 22 79 22"/>
 <use href="#waveMark" y="4" opacity=".65"/><use href="#waveMark" transform="translate(0 10) scale(1 .64)" opacity=".55"/>
 </svg>
-<h1>Волновое сопротивление <em>линии и струны</em></h1></div>
+<div><h1>LC-линия и <em>струна</em></h1>
+<p>Две модели волнового сопротивления</p></div></div>
 <div class="mastActions">
 <a href="#math">Формулы и проверка ↓</a>
 <button id="theme" type="button" role="switch" aria-label="Тёмная тема" aria-checked="false">

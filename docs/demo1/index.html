@@ -61,10 +61,11 @@ input[type=range]{margin:0;accent-color:var(--teal);cursor:pointer;height:30px;w
 #time{accent-color:#173d5c}
 #clock{font-variant-numeric:tabular-nums;font-weight:600;text-align:right;font-size:14px;min-width:74px;white-space:nowrap}
 .probe{gap:7px}
+.coordinates{display:grid;flex:0 0 9em;line-height:1.35;cursor:pointer}
 .probe button{width:33px;padding:0;height:33px;font-size:18px}
-#nodeName,#position{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;font-weight:650}
-#nodeName{color:var(--teal);min-width:110px}
-#position{color:var(--violet);min-width:70px;text-align:right}
+:is(#nodeName,#nodeNameB),:is(#position,#positionB){font-variant-numeric:tabular-nums;white-space:nowrap;font-size:14px;font-weight:650}
+:is(#nodeName,#nodeNameB){color:var(--teal);min-width:110px}
+:is(#position,#positionB){color:var(--muted);font-weight:500}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--gap)}
 .lab article{padding:15px 18px 17px}
 .plot-head{gap:6px;flex-wrap:wrap;min-height:30px}
@@ -118,8 +119,8 @@ sub,sup{line-height:0}
   .playback{gap:7px;padding-right:10px}
   #clock{font-size:13px;min-width:68px}
   #play{min-width:80px;padding:0 7px}
-  #position{min-width:56px;font-size:13px}
-  #nodeName{font-size:13px;min-width:100px}
+  :is(#position,#positionB){min-width:56px;font-size:13px}
+  :is(#nodeName,#nodeNameB){font-size:13px;min-width:100px}
   .plot-head{display:flex;gap:3px}.plot-head small{order:3;flex-basis:100%}
   .readings{display:grid;gap:3px;font-size:14px}
   .lab article{padding:13px}
@@ -161,9 +162,9 @@ sub,sup{line-height:0}
   .playback{grid-template-columns:72px 32px 1fr 64px;display:grid;gap:6px}
   #play{min-width:0;font-size:13px;padding:0 3px}#play:before{margin-right:4px}
   #reset{width:32px}
-  #position{min-width:53px;font-size:12px}
+  :is(#position,#positionB){min-width:53px;font-size:12px}
   .probe{gap:5px}.probe button{width:30px}
-  #nodeName{font-size:12px;min-width:86px}
+  :is(#nodeName,#nodeNameB){font-size:12px;min-width:86px}
   .plot-head h2{font-size:19px}.plot-head small{font-size:12px}
   .readings{display:grid;font-size:14px;gap:3px}
   .legend{gap:5px 12px}
@@ -191,7 +192,7 @@ sub,sup{line-height:0}
   .lab article{padding:10px}
   .playback{grid-template-columns:66px 32px 1fr 64px}
   h1{font-size:19px}
-  #nodeName{min-width:84px;font-size:11px}
+  :is(#nodeName,#nodeNameB){min-width:84px;font-size:11px}
 }
 .forceSwitch{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:650;cursor:pointer}
 #vectors{width:16px;min-width:16px;height:16px;margin:0;accent-color:#205bc2}
@@ -299,7 +300,7 @@ sub,sup{line-height:0}
  --trace:#d4d9e3;--grid:#363e4e;--minor:#202633;--probe-text:#10141c;--blue:#93baff;--pink:#ffa0c2;
 }
 body{background:var(--paper)}
-a,summary,#hint,#nodeName,#settingsToggle,#state{color:var(--accent)}
+a,summary,#hint,:is(#nodeName,#nodeNameB),#settingsToggle,#state{color:var(--accent)}
 .computing #state{color:var(--orange)}
 #state:before{width:6px;height:6px;box-shadow:none}
 .mast{padding:24px 0;border-bottom:1px solid var(--ink)}
@@ -341,7 +342,7 @@ input[type=range]::-webkit-slider-runnable-track{background:color-mix(in srgb,cu
 input[type=range]::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:currentColor;margin-top:-5px}
 input[type=range]::-moz-range-track{background:var(--line);height:3px}
 input[type=range]::-moz-range-thumb{background:currentColor;border:0}
-#clock,#position{font-family:var(--mono)}
+#clock{font-family:var(--mono)}
 #vectors{accent-color:var(--violet)}
 .pair{gap:0}
 .lab article,.theory article{padding:22px 0}
@@ -408,6 +409,14 @@ button:enabled:active,#preview:active{transform:translateY(1px);filter:brightnes
  .lineBar,.sceneBar{margin:0 0 8px}
  .readings{padding:8px}
 }
+.probes{min-width:0}
+.controls{align-items:center}
+#nodeNameB,#nodeB,.bTitle{color:var(--pink)}
+.bTitle{display:block;font-weight:600;font-variant-numeric:tabular-nums}
+.bTitle::before{content:"";display:inline-block;width:24px;border-top:2px dashed;vertical-align:middle;margin-right:6px}
+.compare{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font-weight:600;color:var(--pink)}
+.compare input{accent-color:var(--pink);margin:5px 0}
+
 </style>
 <body class="computing">
 <main>
@@ -473,12 +482,26 @@ button:enabled:active,#preview:active{transform:translateY(1px);filter:brightnes
 <input id="time" type="range" min="0" max="6000" step="1" value="900" aria-label="Время опыта">
 <output id="clock" for="time"></output>
 </div>
-<div class="probe" title="Перетащите точку A или нажмите на нужный узел. Крайние положения измеряют напряжение до Rₛ и на нагрузке.">
-<label for="node" id="nodeName">A · узел 20</label>
+<div class="probes">
+<div class="probe" title="Перетащите точку A или нажмите на схему, чтобы переместить ближайшую точку. Крайние положения измеряют напряжение до Rₛ и на нагрузке.">
+<label class="coordinates" for="node">
+<span id="nodeName">A · LC-узел 20</span>
+<small id="position">Струна · 10,0 м</small>
+</label>
 <button id="prev" aria-label="Предыдущий узел">−</button>
 <input type="range" id="node" min="-1" max="41" step="1" value="20" aria-label="Узел измерения A">
 <button id="next" aria-label="Следующий узел">+</button>
-<small id="position"></small>
+</div>
+<label class="compare"><input type="checkbox" id="showB" autocomplete="off" aria-controls="probeB">Сравнить с точкой B</label>
+<div class="probe" id="probeB" hidden title="Перетащите точку B или нажмите на схему, чтобы переместить ближайшую точку. Крайние положения измеряют напряжение до Rₛ и на нагрузке.">
+<label class="coordinates" for="nodeB">
+<span id="nodeNameB">B · LC-узел 30</span>
+<small id="positionB">Струна · 15,0 м</small>
+</label>
+<button id="prevB" aria-label="Предыдущий узел">−</button>
+<input type="range" id="nodeB" min="-1" max="41" step="1" value="30" aria-label="Узел измерения B">
+<button id="nextB" aria-label="Следующий узел">+</button>
+</div>
 </div>
 </nav>
 <div id="results" aria-busy="true" inert>
@@ -497,7 +520,10 @@ button:enabled:active,#preview:active{transform:translateY(1px);filter:brightnes
 <span>Разность<b id="acrossL"></b></span>
 </div>
 <small id="seriesName">В точке A · напряжение и ток</small>
-<canvas id="electric" aria-label="Напряжение узла 20 и ток катушки 20 во времени"></canvas>
+<div>
+<small class="bTitle" id="electricTitleB" hidden></small>
+<canvas id="electric" aria-describedby="electricTitleB" aria-label="Напряжение узла 20 и ток катушки 20 во времени"></canvas>
+</div>
 <p><span id="waveNote">Для длинной волны, бегущей вправо, <span class="tex">\frac{U}{I}\approx\sqrt{\frac{L}{C}}=50\,\text{Ом}</span>. При 1 В ожидаем около 20 мА. </span><span id="currentNote"></span></p>
 </article>
 <article>
@@ -521,7 +547,10 @@ button:enabled:active,#preview:active{transform:translateY(1px);filter:brightnes
 <span>Сумма<b id="resultant"></b></span>
 </div>
 <small id="mechSeries">Сила в участке и скорость бусинки</small>
-<canvas id="motion" aria-label="Поперечная сила и скорость в точке 10 метров во времени"></canvas>
+<div>
+<small class="bTitle" id="motionTitleB" hidden></small>
+<canvas id="motion" aria-describedby="motionTitleB" aria-label="Поперечная сила и скорость в точке 10 метров во времени"></canvas>
+</div>
 <p id="mechNote"></p>
 </article>
 </div>
@@ -779,13 +808,13 @@ function updateReadings(t,u,i,f,v){
 const N=40, L=250e-9, C=100e-12, Rs=50, Z0=Math.sqrt(L/C);
 let stepNs=.1,H=1e-10,steps=6000;
 const B=2*N, HAND_Y=B+1, END_Y=B+2, dim=B+3;
-let node=20, ranges;
+let node=20, nodeB=30, ranges, tracesB;
 const sub=n=>String(n).replace(/./g,d=>'₀₁₂₃₄₅₆₇₈₉'[d]);
 const SOURCE=-1,LOAD=N+1;
-const onlyVoltage=()=>node===SOURCE||node===LOAD;
-const lineNode=()=>Math.max(0,Math.min(N,node));
-const position=()=>D*lineNode()/N;
-const coil=()=>Math.max(1,lineNode());
+const onlyVoltage=(point=node)=>point===SOURCE||point===LOAD;
+const lineNode=(point=node)=>Math.max(0,Math.min(N,point));
+const position=point=>D*lineNode(point)/N;
+const coil=(point=node)=>Math.max(1,lineNode(point));
 // Source waveform. Its numerical time is in ns on the line and ms on the string.
 let mode,front,gap,freq,reference,lower,upper;
 const gauss=q=>Math.exp(-q*q/2);
@@ -849,7 +878,7 @@ function configureSignal(){
   $('piston').textContent='Конец струны · '+(reference+200)+' мс';
 }
 
-const probeName=()=>node===SOURCE?'до Rₛ':node===LOAD?(R===0?'на КЗ':R===Infinity?'на разрыве':'на нагрузке'):'узел '+node;
+const probeName=(point=node)=>point===SOURCE?'до Rₛ':point===LOAD?(R===0?'на КЗ':R===Infinity?'на разрыве':'на нагрузке'):'узел '+point;
 const voltage=(n,k)=>k===0?emfAt(n*H)-Rs*frames[n*dim]:frames[n*dim+N+k-1];
 const T=100,D=20,mass=.005,stiffness=T*N/D,Z=Math.sqrt(mass*stiffness);
 const sourceDamping=Z*Rs/Z0, timeScale=1e6;
@@ -951,9 +980,9 @@ function beadSpeed(n,k){
   if(k===N+1)return Z0*loadCurrent(frames,offset);
   return Z0*frames[offset+k-1];
 }
-function sampleMechanical(n){
-  const v=node===SOURCE?emfAt(n*H):beadSpeed(n,node===LOAD?N+1:coil());
-  const F=node===SOURCE?sourceDamping*v:voltage(n,lineNode());
+function sampleMechanical(n,point=node){
+  const v=point===SOURCE?emfAt(n*H):beadSpeed(n,point===LOAD?N+1:coil(point));
+  const F=point===SOURCE?sourceDamping*v:voltage(n,lineNode(point));
   return {v,F};
 }
 function prepareString(){
@@ -1008,7 +1037,7 @@ async function calculate(){
   $('results').setAttribute('aria-busy','true');
   for(const key of ['play','reset','time','repeat'])$(key).disabled=true;
   $('state').textContent='Идёт расчёт LC-линии';
-  document.querySelector('.probe').inert=true;
+  document.querySelector('.probes').inert=true;
   $('clock').textContent='Расчёт…';
   $('retry').hidden=true;
   const time=current*stepNs;
@@ -1054,7 +1083,7 @@ async function calculate(){
     $('counts').textContent='Расчёт '+elapsed(primaryMs)+' · проверка '+elapsed(checkMs);
     $('times').textContent='Основной расчёт за '+elapsed(primaryMs)+' ('+steps.toLocaleString('ru-RU')+' шагов). Проверка за '+elapsed(checkMs)+' ('+(steps*2).toLocaleString('ru-RU')+' шагов). Всего на два прохода ушло '+elapsed(primaryMs+checkMs)+'.';
     $('results').inert=false;
-    document.querySelector('.probe').inert=false;
+    document.querySelector('.probes').inert=false;
     $('results').setAttribute('aria-busy','false');
     for(const key of ['play','reset','time','repeat'])$(key).disabled=false;
     document.body.classList.remove('computing');
@@ -1087,24 +1116,42 @@ function finishCalculation(peak,residual,di,du){
   fitMath();
   updateProbe();
 }
+function probeSeries(point){
+  const k=coil(point);
+  const series=Array.from({length:4},()=>new Float64Array(steps+1));
+  for(let n=0;n<=steps;n++){
+    const m=sampleMechanical(n,point);
+    series[0][n]=point===SOURCE?emfAt(n*H):voltage(n,lineNode(point));
+    if(!onlyVoltage(point))series[1][n]=frames[n*dim+k-1]*1000;
+    series[2][n]=m.F; series[3][n]=m.v;
+  }
+  return series;
+}
+function updateCoordinates(letter,point){
+  const suffix=letter==='A'?'':'B';
+  const electric=onlyVoltage(point)?probeName(point):'LC-узел '+point;
+  const mechanical=point===SOURCE?'Рука':point===LOAD?'Опора':'Струна · '+fmt(position(point),1)+' м';
+  $('nodeName'+suffix).textContent=letter+' · '+electric;
+  $('position'+suffix).textContent=mechanical;
+  const slider=$('node'+suffix);
+  slider.value=point;
+  slider.setAttribute('aria-valuetext',electric+', '+mechanical);
+  $('prev'+suffix).disabled=point===SOURCE;
+  $('next'+suffix).disabled=point===LOAD;
+}
 function updateProbe(){
   setReadingLayout();
   $('loadLive').innerHTML=R===Infinity?'Разрыв':R===0?'КЗ · 0 Ом':math(tex`R_{\text{н}}=${R}\,\text{Ом}`);
   $('lineCaption').textContent=R===Infinity?'Ток через разрыв равен нулю. На струне этому соответствует неподвижный зажим.':R===0?'На перемычке напряжение равно нулю. Кольцо свободно скользит вдоль стержня.':'Резистор нагрузки рассеивает энергию. Справа на струне ту же роль играет демпфер.';
-  const x=position(),k=coil();
-  $('node').value=node;
+  const k=coil();
+  updateCoordinates('A',node);
+  updateCoordinates('B',nodeB);
   const single=onlyVoltage();
-  $('prev').disabled=node===SOURCE;
   for(const id of ['i','peakI','waveNote'])$(id).hidden=single;
   $('return').hidden=node===SOURCE;
-  $('seriesName').textContent=single?'Только напряжение · '+probeName():'В точке A · напряжение и ток';
-  $('node').setAttribute('aria-valuetext',probeName());
-  $('next').disabled=node===LOAD;
-  $('nodeName').textContent='A · '+probeName();
-  $('position').textContent=node===SOURCE?'Рука':node===LOAD?'Опора':fmt(x,1)+' м';
-  $('position').title='Положение точки на струне';
+  $('seriesName').textContent=single?'A · только напряжение · '+probeName():'В точке A · напряжение и ток';
   $('electric').setAttribute('aria-label',single?'Напряжение '+probeName()+' во времени':'Напряжение узла '+node+' и ток катушки '+k+' во времени');
-  $('mechSeries').textContent=node===SOURCE?'Эквивалентная сила источника и скорость руки':node===LOAD?'Сила и скорость правого конца':node===0?'Сила входного демпфера и скорость бусинки 1':'Сила на участке '+node+' и скорость бусинки '+node;
+  $('mechSeries').textContent='A · '+(node===SOURCE?'Эквивалентная сила источника и скорость руки':node===LOAD?'Сила и скорость правого конца':node===0?'Сила входного демпфера и скорость бусинки 1':'Сила на участке '+node+' и скорость бусинки '+node);
   $('motion').setAttribute('aria-label',$('mechSeries').textContent);
   if(single)$('mechNote').textContent=node===SOURCE?'Скорость руки задаёт источник. Сила на первой бусинке зависит от разности скоростей руки и бусинки.':
     'Показываем силу на правой опоре и её скорость. При зажиме скорость равна нулю, при свободном кольце равна нулю сила.';
@@ -1113,16 +1160,14 @@ function updateProbe(){
   if(single)$('currentNote').innerHTML=node===SOURCE?
     'Здесь измеряется напряжение идеального источника относительно нижнего провода. Сдвиньте A на один шаг вправо к узлу 0, чтобы увидеть напряжение после '+math('R_s')+'.':
     (R===Infinity?'Резистор отключён. Измеряется напряжение между разомкнутыми клеммами.':'Резистор нагрузки подключён параллельно последнему конденсатору. Напряжение на них одинаково.');
-  traces=Array.from({length:4},()=>new Float64Array(steps+1));
-  for(let n=0;n<=steps;n++){
-    const m=sampleMechanical(n);
-    traces[0][n]=node===SOURCE?emfAt(n*H):voltage(n,lineNode());
-    traces[1][n]=frames[n*dim+k-1]*1000;
-    traces[2][n]=m.F; traces[3][n]=m.v;
-  }
+  traces=probeSeries(node);
+  tracesB=$('showB').checked?probeSeries(nodeB):null;
+  for(const id of ['probeB','electricTitleB','motionTitleB'])$(id).hidden=!tracesB;
   ranges=traces.map((a,j)=>{
     const unit=j===1?20:1;
-    return unit*Math.max(1,Math.ceil(Math.max(Math.max(...a),-Math.min(...a))/(1.05*unit)));
+    let peak=Math.max(Math.max(...a),-Math.min(...a));
+    if(tracesB)peak=Math.max(peak,Math.max(...tracesB[j]),-Math.min(...tracesB[j]));
+    return unit*Math.max(1,Math.ceil(peak/(1.05*unit)));
   });
   forceExtent=0;
   let strongest=0,peakFrame=0;
@@ -1244,12 +1289,17 @@ function drawLine(){
   const {w,path,line,label,dot,guide,g}=surface('line',260);
   label('Генератор',0,249,ink,'left',12);label('Нагрузка',w,249,ink,'right',12);
   const a=margin('line',w),dx=(w-2*a)/N,mid=node===SOURCE?14:node===LOAD?w-14:a+dx*node,end=w-a;
-  const hi=Math.ceil(Math.max(upper,node===SOURCE?2:1)-.00001);
-  const lo=Math.min(lower<-.12?Math.floor(lower):0,node===SOURCE&&['burst','bipolar'].includes(mode)?-2:0);
+  const bx=nodeB===SOURCE?14:nodeB===LOAD?w-14:a+dx*nodeB;
+  const showSource=node===SOURCE||(tracesB&&nodeB===SOURCE);
+  const hi=Math.ceil(Math.max(upper,showSource?2:1)-.00001);
+  const lo=Math.min(lower<-.12?Math.floor(lower):0,showSource&&['burst','bipolar'].includes(mode)?-2:0);
   const scale=88/(hi-lo),base=32+hi*scale;
   const data=Array.from({length:N+1},(_,j)=>[a+j*dx,base-scale*voltage(current,j)]);
-  label('U, В',1,21,teal,'left');label('A · '+probeName(),w/2,21,teal);
-  label(R===0?'КЗ':R===Infinity?'Разрыв':R+' Ом',w-1,21,ink,'right');
+  label('U, В',1,66,teal,'left');
+  if(tracesB){
+    dot(bx,15,forceColors[2],11);
+    label('B',bx,19,probeText,'center',13);
+  }
   const top=151,bottom=193;
   const rail=39;
   line(14,rail,w-14,rail,grid,2);
@@ -1259,6 +1309,7 @@ function drawLine(){
   label('A',mid,rail+4,probeText,'center',13);
   g.save();
   g.translate(0,24);
+  if(tracesB)guide(bx,2,top);
   guide(mid,rail+11-24,top);
   for(let u=lo;u<=hi;u++){
     line(a,base-scale*u,end,base-scale*u,grid);
@@ -1271,6 +1322,7 @@ function drawLine(){
     if(node===LOAD)line(end,y,mid,y,teal,2.4);
     dot(mid,y,teal,4.5);
   }else dot(...data[node],teal,5);
+  if(tracesB)dot(bx,base-scale*tracesB[0][current],forceColors[2],4);
   // Schematic: series source resistance, forty L-C cells and shunt termination.
   line(14,top,14,164);line(14,180,14,bottom);line(14,bottom,end,bottom);
   // Voltage reference shared by the generator, capacitors and load.
@@ -1304,6 +1356,7 @@ function drawLine(){
     label('Rн',w-14,205,ink,'center',11);
   }else{dot(w-14,top,ink,2.5);dot(w-14,bottom,ink,2.5)}
   dot(mid,top,teal,3.2);
+  if(tracesB)dot(bx,top,forceColors[2],3);
   g.restore();
 }
 // The hand follows the boundary displacement, including the returning wave.
@@ -1852,6 +1905,16 @@ function drawString(m){
   g.setLineDash([3,3]);line(selected,47,selected,selectedY,dark?'#ebe4ff':'#463d75',1.2);g.setLineDash([]);
   dot(selected,40,'#ffffff',9.5);dot(selected,40,purple,8);label('A',selected,44,'white','center',11);
   dot(selected,selectedY,night?'#4bffda':'#00a894',2.5);
+  if(tracesB){
+    const bx=nodeB===SOURCE?handX:nodeB===LOAD?right:left+Math.max(0,nodeB-.5)*dx;
+    const by=nodeB===SOURCE?yHand:nodeB===LOAD?endY:nodeB===0?Y(ys[0]):Y((ys[nodeB-1]+ys[nodeB])/2);
+    g.setLineDash([3,3]);
+    line(bx,71,bx,by,forceColors[2],1.2);
+    g.setLineDash([]);
+    dot(bx,62,forceColors[2],9);
+    label('B',bx,66,probeText,'center',11);
+    dot(bx,by,forceColors[2],3);
+  }
   function speedArrow(x,y,v){
     if(Math.abs(v)<.04)return;
     const dir=Math.sign(v),tip=y-dir*c*Math.min(36,7+14*Math.abs(v));
@@ -1882,7 +1945,7 @@ function drawString(m){
 }
 
 function chart(id,first){
-  const {w,path,line,label,dot,guide}=surface(id,188);
+  const {w,path,line,label,dot,guide,g}=surface(id,188);
   const X=n=>46+(w-62)*n/steps;
   for(let t=0;t<=600;t+=100){
     line(X(t/stepNs),7,X(t/stepNs),162,grid,1);
@@ -1890,10 +1953,9 @@ function chart(id,first){
   }
   label(first?'мс':'нс',17,181,ink,'center',12);
   guide(X(current),7,162);
-  const single=first===0&&onlyVoltage(),height=single?70:31;
+  const single=first===0&&onlyVoltage()&&(!tracesB||onlyVoltage(nodeB)),height=single?70:31;
   for(let j=0;j<(single?1:2);j++){
-    const k=first+j,values=traces[k],color=j?rust:teal,base=single?84:44+j*81,unit=ranges[k];
-    const Y=n=>base-height*values[n]/unit;
+    const k=first+j,color=j?rust:teal,base=single?84:44+j*81,unit=ranges[k];
     line(46,base,w-16,base,grid);
     label(['U, В','I, мА','F, Н','v, м/с'][k],21,base+4,color,'center',11);
     for(const sign of [-1,1]){
@@ -1901,9 +1963,18 @@ function chart(id,first){
       label(sign*unit,39,y+4,ink,'right',11);
       line(46,y,w-16,y,minorGrid,1);
     }
-    const coords=[];
-    for(let n=0;n<=steps;n+=Math.max(1,Math.floor(.4/stepNs)))coords.push([X(n),Y(n)]);
-    path(coords,color,2.3);dot(X(current),Y(current),color,4);
+    function drawTrace(values,stroke,dashed){
+      const Y=n=>base-height*values[n]/unit;
+      const coords=[];
+      const stride=Math.max(1,Math.floor(.4/stepNs));
+      for(let n=0;n<=steps;n+=stride)coords.push([X(n),Y(n)]);
+      if(dashed)g.setLineDash([6,4]);
+      path(coords,stroke,2.3);
+      g.setLineDash([]);
+      dot(X(current),Y(current),stroke,dashed?2.8:4);
+    }
+    if(k!==1||!onlyVoltage())drawTrace(traces[k],color,false);
+    if(tracesB&&(k!==1||!onlyVoltage(nodeB)))drawTrace(tracesB[k],forceColors[2],true);
   }
 }
 function drawPreview(){
@@ -1926,7 +1997,15 @@ function render(){
   $('time').value=current;
   $('time').setAttribute('aria-valuetext',$('clock').textContent);
   updateReadings(t,u,i,f,v);
-  drawLine();drawString(m);chart('electric',0);chart('motion',2);
+  if(tracesB){
+    const [uB,iB,fB,vB]=tracesB.map(a=>a[current]);
+    $('electricTitleB').textContent='B · '+probeName(nodeB)+' · '+fmt(uB,3)+' В'+
+      (onlyVoltage(nodeB)?'':' · '+fmt(iB,2)+' мА');
+    $('motionTitleB').textContent='B · '+$('positionB').textContent+' · '+fmt(fB,3)+' Н · '+fmt(vB,3)+' м/с';
+  }
+  drawLine();drawString(m);
+  chart('electric',0);
+  chart('motion',2);
 }
 function toggle(on){
   playing=on;
@@ -1941,30 +2020,56 @@ $('play').onclick=()=>toggle(!playing);
 $('afterWave').onclick=()=>{selectNode(20);seek(590/stepNs);$('string').scrollIntoView({block:'center'})};
 $('lift').onclick=()=>seek(reference/stepNs);
 $('piston').onclick=()=>seek((reference+200)/stepNs);
-function selectNode(value){
+function selectNode(value,isB=false){
   if(busy)return;
   const next=Math.max(SOURCE,Math.min(LOAD,Math.round(value)));
-  if(next===node)return;
-  node=next;
+  if(next===(isB?nodeB:node))return;
+  if(isB)nodeB=next;
+  else node=next;
   updateProbe();
   render();
 }
+$('showB').onchange=()=>{
+  updateProbe();
+  render();
+};
+$('nodeB').oninput=e=>selectNode(Number(e.target.value),true);
+$('prevB').onclick=()=>selectNode(nodeB-1,true);
+$('nextB').onclick=()=>selectNode(nodeB+1,true);
 $('node').oninput=e=>selectNode(Number(e.target.value));
 $('prev').onclick=()=>selectNode(node-1);
 $('next').onclick=()=>selectNode(node+1);
 for(const id of ['line','string']){
   const el=$(id);
+  let draggingB=false;
   function move(e){
     const box=el.getBoundingClientRect(),a=margin(id,box.width);
     const x=e.clientX-box.left;
+    const moveProbe=value=>selectNode(value,draggingB&&!!tracesB);
+    if(e.type==='pointerdown'){
+      const y=e.clientY-box.top;
+      const string=id==='string';
+      function marker(point){
+        if(string){
+          const {handX,left,right,dx}=stringLayout(box.width);
+          return point===SOURCE?handX:point===LOAD?right:left+Math.max(0,point-.5)*dx;
+        }
+        return point===SOURCE?14:point===LOAD?box.width-14:a+point*(box.width-2*a)/N;
+      }
+      const dxA=x-marker(node),dxB=x-marker(nodeB);
+      const distA=Math.hypot(dxA,y-(string?40:39));
+      const distB=tracesB?Math.hypot(dxB,y-(string?62:15)):Infinity;
+      draggingB=Math.min(distA,distB)<=16?distB<distA:Math.abs(dxB)<Math.abs(dxA);
+      if(Math.min(distA,distB)<=12)return;
+    }
     if(id==='string'){
       const {handX,left,right,dx}=stringLayout(box.width);
-      selectNode(x<handX+6?SOURCE:x<=left?0:x>right+2?LOAD:Math.max(1,Math.ceil((x-left)/dx)));
+      moveProbe(x<handX+6?SOURCE:x<=left?0:x>right+2?LOAD:Math.max(1,Math.ceil((x-left)/dx)));
       return;
     }
-    if(id==='line'&&x<(14+a)/2)selectNode(SOURCE);
-    else if(id==='line'&&x>box.width-(14+a)/2)selectNode(LOAD);
-    else selectNode(Math.max(0,Math.min(N,N*(x-a)/(box.width-2*a))));
+    if(id==='line'&&x<(14+a)/2)moveProbe(SOURCE);
+    else if(id==='line'&&x>box.width-(14+a)/2)moveProbe(LOAD);
+    else moveProbe(Math.max(0,Math.min(N,N*(x-a)/(box.width-2*a))));
   }
   el.onpointerdown=e=>{
     if(!e.isPrimary||e.button!==0)return;
